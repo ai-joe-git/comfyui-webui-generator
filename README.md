@@ -115,7 +115,7 @@ You will get **one single HTML file** (example: `My_ComfyUI_Generator.html`).
 
 📸 **What it looks like:**
 
-![Step 4 - Generate HTML result](step_4_serve_html.png)
+![Step 4 - Generate HTML result](step3_generate_workflow_to_html.png)
 
 ---
 
@@ -134,7 +134,7 @@ You get a clean UI with:
 
 This is what your users see (example UI generated from a workflow):
 
-![Generated UI Example](image.png)
+![Generated UI Example](step_4_serve_html.png)
 
 ---
 
