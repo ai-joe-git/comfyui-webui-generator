@@ -1,244 +1,196 @@
+
 # 🚀 ComfyUI WebUI Generator
 
-Turn any **ComfyUI workflow (API JSON)** into a beautiful, standalone
-web application ---\
-without writing a single line of frontend code.
+Turn any **ComfyUI workflow (API JSON)** into a beautiful, standalone **HTML Web App** — with **zero frontend coding**.
 
-------------------------------------------------------------------------
+✅ Auto-detects parameters from your workflow  
+✅ Generates a clean UI with sliders / dropdowns / uploads  
+✅ Optional Presets, Gallery, Batch Mode, Progress Tracking, Dark Mode  
+✅ Outputs **one single HTML file** you can share or deploy
 
-## ✨ What Is This?
+---
 
-ComfyUI WebUI Generator converts complex node graphs into clean,
-professional HTML interfaces.
+## ✨ Why this exists
 
-Instead of sharing: - Messy node graphs - Screenshots - Technical
-instructions
+ComfyUI is insanely powerful… but sharing a workflow often means sharing:
 
-You share: - A polished web app - Sliders - Dropdowns - Upload buttons -
-Presets - Gallery - Batch mode - Progress tracking
+- a complicated node graph  
+- a bunch of “click here / connect that” instructions  
+- screenshots and confusion
 
-All inside **one generated HTML file**.
+**This project turns your workflow into a real app** that anyone can use: creators, clients, teammates, non-technical friends.
 
-------------------------------------------------------------------------
+---
 
-# 🎯 Who Is This For?
+## 🎯 Who is it for?
 
--   🎨 Artists who want to share workflows with clients
--   🎬 Video creators building AI pipelines
--   🧠 AI hobbyists experimenting with tools
--   🏢 Companies creating internal AI apps
--   🤝 Anyone who wants to simplify ComfyUI for non-technical users
+- 🎨 **Creators**: ship a simple UI for your workflow (instead of the node graph)
+- 🎬 **Video / Image / Audio pipelines**: give yourself a “one-click generator app”
+- 🏢 **Teams / studios**: internal tools without building a custom frontend
+- 🤝 **Sharing**: distribute workflows to people who don’t want to learn ComfyUI
 
-------------------------------------------------------------------------
+---
 
-# 🧠 No Coding Required
+## 🧠 No coding required
 
-You do NOT need to:
+You do **NOT** need to:
 
--   Write JavaScript
--   Modify ComfyUI
--   Build APIs
--   Install NodeJS
--   Use Docker
--   Touch backend code
+- write JavaScript
+- modify ComfyUI internals
+- build an API
+- install NodeJS
+- use Docker
 
-If you can: - Export a workflow JSON\
-- Click buttons
+If you can export a workflow JSON and click buttons, you can use this.
 
-You can build your own AI web application.
+---
 
-------------------------------------------------------------------------
+# 🛠 Step-by-step (Beginner Friendly)
 
-# 🛠 Step-by-Step Guide (Beginner Friendly)
+> Screenshots below use the **exact filenames** in the repo root.  
+> If you already uploaded them to the root, they will render automatically on GitHub.
 
-------------------------------------------------------------------------
+---
 
-## 🔹 STEP 1 --- Export Your Workflow in API Format
+## ✅ Step 1 — Export your workflow (API JSON)
 
 In ComfyUI:
 
-1.  Open your workflow
-2.  Go to **Manager**
-3.  Click **Save (API format)**
-4.  Save the JSON file
+1. Open your workflow
+2. Go to **Manager**
+3. Click **Save (API format)**
+4. Save the JSON file (example: `LTX_2_A2V_Dev_API.json`)
 
-Example:
+📸 **What it looks like:**
 
-    LTX_2_A2V_Dev_API.json
+![Step 1 - Export workflow API JSON](step1_workflow_api.png)
 
-------------------------------------------------------------------------
+---
 
-## 🔹 STEP 2 --- Upload & Connect
+## ✅ Step 2 — Upload the JSON + connect to ComfyUI
 
-Open ComfyUI WebUI Generator.
+Open **ComfyUI WebUI Generator**.
 
-You will see:
+1. Upload the workflow JSON
+2. Confirm your ComfyUI URL (default: `http://127.0.0.1:8188`)
+3. Click **Load & Analyze Workflow**
 
--   📂 Upload ComfyUI Workflow JSON\
--   🌐 ComfyUI Server URL
+The app will automatically:
 
-Default server:
+- connect to your ComfyUI API
+- fetch available node types
+- extract all editable parameters
+- organize them into categories
 
-    http://127.0.0.1:8188
+📸 **What it looks like:**
 
-Make sure ComfyUI is running.
+![Step 2 - Load & Analyze Workflow](step2_load_and_analyze_workflow.png)
 
-Click:
+---
 
-### 🔍 Load & Analyze Workflow
+## ✅ Step 3 — Choose what the user should control
 
-The generator will:
+Now you get a list of detected parameters (grouped by category).
 
--   Connect to your ComfyUI API
--   Detect all node types automatically
--   Extract editable parameters
--   Group everything by category
+✔ Check what you want to expose in the UI  
+❌ Leave unchecked what you want hidden
 
-No manual mapping required.
+This is the key step that turns a complex graph into a clean app.
 
-------------------------------------------------------------------------
+📸 **What it looks like:**
 
-## 🔹 STEP 3 --- Choose What Users Can Control
+![Step 3 - Select parameters](step3_generate_workflow_to_html.png)
 
-The tool lists all adjustable parameters:
+---
 
--   Samplers
--   Seeds
--   Resolution
--   LoRA models
--   VAE settings
--   Video controls
--   Audio uploads
--   Toggles
--   Sliders
--   Dropdowns
--   And more
+## ✅ Step 4 — Generate your HTML app
 
-You simply:
+At the bottom:
 
-✔ Check what should appear in the UI\
-❌ Leave unchecked what should stay hidden
+1. Pick an **App Name**
+2. Choose features (Dark mode, presets, gallery, etc.)
+3. Click **Generate HTML**
 
-This transforms a complex pipeline into a clean interface.
+You will get **one single HTML file** (example: `My_ComfyUI_Generator.html`).
 
-------------------------------------------------------------------------
+📸 **What it looks like:**
 
-## 🔹 STEP 4 --- Enable Powerful Features
+![Step 4 - Generate HTML result](step_4_serve_html.png)
 
-Optional enhancements:
+---
 
--   🌙 Dark Mode
--   💾 Preset System
--   🖼 Enhanced Gallery
--   📊 Progress Tracking
--   ⌨ Keyboard Shortcuts
--   🔁 Auto-save Parameters
--   📦 Batch Generation
+## ✅ Step 5 — Run it like a real app
 
-These are automatically included in your generated HTML.
+Open the generated HTML in your browser.
 
-------------------------------------------------------------------------
+You get a clean UI with:
 
-## 🔹 STEP 5 --- Generate Your Web App
+- categorized controls
+- preset system
+- batch generation
+- gallery output viewer
+- progress tracking
+- a “Generate” button that triggers ComfyUI
 
-Click:
+This is what your users see (example UI generated from a workflow):
 
-# 🎉 Generate HTML
+![Generated UI Example](image.png)
 
-The generator creates:
+---
 
-    my_ComfyUI_Generator.html
+# 🔥 Features
 
-That file is:
+- **Automatic parameter extraction** from ComfyUI workflow API JSON
+- **Clean categorized UI** (Loaders / Prompts / Images / Video / etc.)
+- **Presets system** (save + load configurations)
+- **Enhanced gallery** (view outputs cleanly)
+- **Batch mode**
+- **Progress tracking**
+- **Keyboard shortcuts**
+- **Auto-save parameters**
+- **Dark mode / Light mode**
+- Generates **a single standalone HTML file**
 
--   Fully standalone
--   Professional looking
--   Ready to share
--   Ready to deploy
--   Ready to use
-
-No build step. No configuration.
-
-------------------------------------------------------------------------
-
-# 📦 What You Get
-
-A single HTML file that:
-
--   Connects to your running ComfyUI
--   Sends generation requests
--   Displays results in a gallery
--   Handles file uploads
--   Supports presets
--   Tracks progress
--   Supports batch generation
-
-It behaves like a real production web app.
-
-------------------------------------------------------------------------
-
-# 🏗 How It Works
-
-1.  Reads your workflow JSON
-2.  Fetches node metadata from ComfyUI API
-3.  Detects parameter types automatically
-4.  Organizes parameters into UI sections
-5.  Injects optional feature modules
-6.  Generates a fully functional standalone HTML file
-
-Everything is automatic.
-
-------------------------------------------------------------------------
-
-# 🧩 Example Flow
-
-Start with:
-
-🧩 A complex ComfyUI graph
-
-End with:
-
-🎨 A clean AI web interface anyone can use
-
-------------------------------------------------------------------------
+---
 
 # ⚙ Requirements
 
--   Running ComfyUI instance
--   Workflow exported in API format
--   Python installed
+- A working **ComfyUI** instance (running server)
+- A workflow exported as **API JSON**
+- Python environment to run the generator
 
-That's it.
+---
 
-------------------------------------------------------------------------
+# 🧩 What you actually generate
 
-# 🚀 Why This Matters
+You don’t generate “a template”.  
+You generate a real web interface that:
 
-ComfyUI is powerful.
+- talks to ComfyUI via its API
+- sends prompts / images / audio / settings
+- tracks progress
+- displays outputs
 
-But sharing node graphs with non-technical users is difficult.
+**A workflow becomes a product-like app.**
 
-This tool makes ComfyUI:
+---
 
--   Deployable
--   Shareable
--   Client-friendly
--   Production-ready
--   Easy to distribute
+# 💡 Tips
 
-Without rebuilding everything manually.
+- Keep only the controls you want users to touch (hide the rest)
+- Use presets for different styles or “modes” of the workflow
+- Great for packaging “one workflow = one tool”
 
-------------------------------------------------------------------------
+---
 
-# ⭐ Support the Project
+# ⭐ Support
 
-If this helps you:
+If you like this project:
 
--   Star the repository
--   Share your generated apps
--   Open feature requests
--   Contribute improvements
+- ⭐ Star the repo
+- 🐛 Open issues (bugs / feature requests)
+- 🤝 PRs are welcome
 
-------------------------------------------------------------------------
+---
 
-Built with ❤️ to make ComfyUI accessible to everyone.
+Made with ❤️ to make ComfyUI workflows **shareable and user-friendly**.
