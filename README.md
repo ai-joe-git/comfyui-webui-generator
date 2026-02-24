@@ -47,9 +47,6 @@ If you can export a workflow JSON and click buttons, you can use this.
 
 # 🛠 Step-by-step (Beginner Friendly)
 
-> Screenshots below use the **exact filenames** in the repo root.  
-> If you already uploaded them to the root, they will render automatically on GitHub.
-
 ---
 
 ## ✅ Step 1 — Export your workflow (API JSON)
