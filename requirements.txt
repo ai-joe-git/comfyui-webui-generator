@@ -1,0 +1,16 @@
+# ComfyUI HTML Generator v2.0 - Dependencies
+
+# Core web framework
+gradio>=4.0.0
+
+# HTTP requests
+requests>=2.31.0
+
+# JSON handling (built-in, but explicit for clarity)
+# json - built-in
+
+# Optional: Enhanced logging
+colorama>=0.4.6
+
+# Optional: Better error handling
+python-dotenv>=1.0.0
