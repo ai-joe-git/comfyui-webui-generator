@@ -1,0 +1,8 @@
+/config.json
+examples/
+output/
+venv/
+
+*.log
+*.html
+api_debug.json
