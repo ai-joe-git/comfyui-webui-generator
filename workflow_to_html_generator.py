@@ -1,6 +1,6 @@
 """
-🚀 智能 ComfyUI 工作流 转 HTML 生成器 v2.0
-专业级 HTML 界面生成器，提供现代化的 UI/UX 功能
+🚀 SMART ComfyUI Workflow to HTML Generator v2.0
+Professional-grade HTML interface generator with modern UI/UX
 """
 
 import gradio as gr
@@ -187,54 +187,54 @@ class SmartWorkflowGenerator:
         self.nodes_by_category = {}
         self.node_defs = {}
         self.server_url = "http://127.0.0.1:8188"
-        logger.info(f"🚀 生成器 v{self.VERSION} 已初始化")
+        logger.info(f"🚀 Generator v{self.VERSION} initialized")
 
     def fetch_node_defs(self, server_url: str):
         """Fetch ALL node definitions from ComfyUI API"""
         try:
-            logger.info(f"📡 正在连接 ComfyUI: {server_url}")
+            logger.info(f"📡 Connecting to ComfyUI: {server_url}")
             response = requests.get(f"{server_url}/object_info", timeout=10)
 
             if response.status_code == 200:
                 self.node_defs = response.json()
-                logger.info(f"✅ 已从 API 获取 {len(self.node_defs)} 个节点类型")
+                logger.info(f"✅ Fetched {len(self.node_defs)} node types from API")
 
                 # Debug: Save API response for inspection
                 try:
                     with open("api_debug.json", "w", encoding="utf-8") as f:
                         json.dump(self.node_defs, f, indent=2, ensure_ascii=False)
-                    logger.info("📝 已将 API 响应保存到 api_debug.json")
+                    logger.info("📝 Saved API response to api_debug.json")
                 except Exception as e:
                     logger.warning(f"Could not save API debug: {e}")
 
                 # Debug: Check for specific nodes
                 if "TextEncodeAceStepAudio1.5" in self.node_defs:
                     node_info = self.node_defs["TextEncodeAceStepAudio1.5"]
-                    logger.info(f"🔍 在 API 中发现 TextEncodeAceStepAudio1.5")
-                    logger.info(f"   输入: {list(node_info.get('input', {}).keys())}")
+                    logger.info(f"🔍 Found TextEncodeAceStepAudio1.5 in API")
+                    logger.info(f"   Inputs: {list(node_info.get('input', {}).keys())}")
                 else:
-                    logger.warning(f"⚠️ API 中未找到 TextEncodeAceStepAudio1.5")
+                    logger.warning(f"⚠️ TextEncodeAceStepAudio1.5 NOT found in API")
 
                 return (
                     True,
-                    f"✅ API 已连接：已获取 {len(self.node_defs)} 个节点类型",
+                    f"✅ API Connected: {len(self.node_defs)} node types fetched",
                 )
 
             logger.warning(f"⚠️ HTTP {response.status_code}")
             return False, f"⚠️ HTTP {response.status_code}"
 
         except requests.exceptions.ConnectionError:
-            logger.error(f"❌ 连接被拒绝: {server_url}")
+            logger.error(f"❌ Connection refused: {server_url}")
             return (
                 False,
-                f"❌ 无法连接到 ComfyUI: {server_url}。请确认 ComfyUI 是否已启动。",
+                f"❌ Could not connect to ComfyUI at {server_url}. Is ComfyUI running?",
             )
         except requests.exceptions.Timeout:
-            logger.error(f"❌ 连接超时: {server_url}")
-            return False, f"❌ 连接超时，ComfyUI 无响应。"
+            logger.error(f"❌ Connection timeout: {server_url}")
+            return False, f"❌ Connection timeout. ComfyUI is not responding."
         except Exception as e:
-            logger.error(f"❌ API 错误: {str(e)}")
-            return False, f"❌ 错误: {str(e)}"
+            logger.error(f"❌ API Error: {str(e)}")
+            return False, f"❌ Error: {str(e)}"
 
     def get_dropdown_options_from_api(
         self, class_type: str, input_name: str
@@ -618,48 +618,48 @@ class SmartWorkflowGenerator:
                 or "checkpoint" in class_lower
                 or "gguf" in class_lower
             ):
-                return "🤖 模型"
+                return "🤖 Models"
             if "vae" in class_lower:
                 return "🎨 VAE"
             if "clip" in class_lower:
                 return "📝 CLIP"
             if "lora" in class_lower:
                 return "✨ LoRA"
-            return "📂 加载器"
+            return "📂 Loaders"
 
         if any(
             w in class_lower for w in ["sampler", "ksampler", "sample", "scheduler"]
         ):
-            return "⚙️ 采样器"
+            return "⚙️ Sampling"
 
         if "resolution" in class_lower or "resolution" in title_lower:
-            return "📐 分辨率"
+            return "📐 Resolution"
 
         if any(w in class_lower for w in ["condition", "encode"]):
             if "text" in class_lower or "prompt" in input_lower:
-                return "📝 提示词"
-            return "🎯 条件"
+                return "📝 Prompts"
+            return "🎯 Conditioning"
 
         if "seed" in input_lower or "noise" in input_lower:
-            return "🎲 随机种子"
+            return "🎲 Seeds"
 
         if any(w in input_lower for w in ["steps", "cfg", "denoise"]):
-            return "⚡ 生成设置"
+            return "⚡ Generation"
 
         if any(w in class_lower for w in ["image", "resize", "scale", "upscale"]):
-            return "🖼️ 图像"
+            return "🖼️ Images"
 
         if any(w in class_lower for w in ["video", "frame", "fps"]):
-            return "🎬 视频"
+            return "🎬 Video"
 
         if "batch" in class_lower or "batch" in title_lower:
-            return f"📦 批次"
+            return f"📦 Batch"
 
         if any(w in class_lower for w in ["audio", "sound", "tts"]):
-            return "🔊 音频"
+            return "🔊 Audio"
 
         if any(w in class_lower for w in ["save", "output", "preview", "combine"]):
-            return "💾 输出"
+            return "💾 Output"
 
         return f"🔧 {title}"
 
@@ -668,7 +668,7 @@ class SmartWorkflowGenerator:
     ):
         """Generate enhanced HTML with modern features"""
         if not selected_indices:
-            return "❌ 请至少选择一个参数", None
+            return "❌ Please select at least one parameter", None
 
         selected = [
             self.parameters[i] for i in selected_indices if i < len(self.parameters)
@@ -682,16 +682,16 @@ class SmartWorkflowGenerator:
                 grouped[cat] = []
             grouped[cat].append(param)
 
-        # 解析已启用的功能（UI 文案已被本地化为中文）
+        # Parse enabled features
         features = {
-            "dark_mode": "深色模式" in enable_features,
-            "presets": "预设系统" in enable_features,
-            "gallery": "增强画廊" in enable_features,
-            "progress": "进度追踪" in enable_features,
-            "tooltips": "工具提示" in enable_features,
-            "keyboard": "键盘快捷键" in enable_features,
-            "autosave": "自动保存参数" in enable_features,
-            "batch": "批量生成" in enable_features,
+            "dark_mode": "Dark Mode" in enable_features,
+            "presets": "Preset System" in enable_features,
+            "gallery": "Enhanced Gallery" in enable_features,
+            "progress": "Progress Tracking" in enable_features,
+            "tooltips": "Tooltips" in enable_features,
+            "keyboard": "Keyboard Shortcuts" in enable_features,
+            "autosave": "Auto-save Parameters" in enable_features,
+            "batch": "Batch Generation" in enable_features,
         }
 
         html = self.build_enhanced_html(
@@ -704,14 +704,14 @@ class SmartWorkflowGenerator:
         with open(filepath, "w", encoding="utf-8") as f:
             f.write(html)
 
-        logger.info(f"✅ 已生成: {filename} ({len(html)} bytes)")
+        logger.info(f"✅ Generated: {filename} ({len(html)} bytes)")
 
-        result = f"✅ 已生成: {filename}\n"
-        result += f"📊 参数数: {len(selected)}\n"
-        result += f"📂 分类数: {len(grouped)}\n"
-        result += f"🎨 功能: {', '.join([k for k, v in features.items() if v])}\n"
-        result += f"📦 大小: {len(html) // 1024}KB\n"
-        result += f"📁 位置: {str(filepath.absolute())}"
+        result = f"✅ Generated: {filename}\n"
+        result += f"📊 Parameters: {len(selected)}\n"
+        result += f"📂 Categories: {len(grouped)}\n"
+        result += f"🎨 Features: {', '.join([k for k, v in features.items() if v])}\n"
+        result += f"📦 Size: {len(html) // 1024}KB\n"
+        result += f"📁 Location: {str(filepath.absolute())}"
 
         return result, str(filepath.absolute())
 
@@ -757,9 +757,9 @@ class SmartWorkflowGenerator:
     <div class="category-header" onclick="toggleCategory('{cat_id}')">
         <h3>{category}</h3>
         <div class="category-controls">
-            <label class="bypass-toggle" title="绕过整个分类">
+            <label class="bypass-toggle" title="Bypass this entire category">
                 <input type="checkbox" id="{bypass_id}" onchange="handleBypass('{bypass_id}')">
-                <span>绕过</span>
+                <span>Bypass</span>
             </label>
             <span class="collapse-icon" id="collapse_{cat_id}">▼</span>
         </div>
@@ -805,13 +805,13 @@ class SmartWorkflowGenerator:
         if features["presets"]:
             preset_section = """
                     <div class="preset-section mb-3">
-                        <label><i class="fas fa-save me-2"></i>预设</label>
+                        <label><i class="fas fa-save me-2"></i>Presets</label>
                         <div class="preset-controls">
                             <select id="presetSelect" onchange="loadPreset()">
-                                <option value="">选择预设...</option>
+                                <option value="">Select preset...</option>
                             </select>
-                            <button onclick="savePreset()" title="保存当前设置"><i class="fas fa-plus"></i></button>
-                            <button onclick="deletePreset()" title="删除所选预设"><i class="fas fa-trash"></i></button>
+                            <button onclick="savePreset()" title="Save current settings"><i class="fas fa-plus"></i></button>
+                            <button onclick="deletePreset()" title="Delete selected preset"><i class="fas fa-trash"></i></button>
                         </div>
                     </div>
 """
@@ -822,14 +822,14 @@ class SmartWorkflowGenerator:
                     <div class="batch-section mb-3">
                         <label class="d-flex align-items-center">
                             <input type="checkbox" id="batchMode" onchange="toggleBatchMode()" class="me-2">
-                            <i class="fas fa-layer-group me-2"></i>批量模式
+                            <i class="fas fa-layer-group me-2"></i>Batch Mode
                         </label>
                         <div class="batch-controls" id="batchControls">
-                            <label>生成次数：</label>
+                            <label>Number of generations:</label>
                             <input type="number" id="batchCount" value="3" min="1" max="20" class="form-control">
                             <label class="mt-2">
                                 <input type="checkbox" id="batchRandomSeed" checked class="me-2">
-                                每次随机种子
+                                Randomize seed each time
                             </label>
                         </div>
                     </div>
@@ -842,32 +842,32 @@ class SmartWorkflowGenerator:
                         <div class="progress-bar-custom">
                             <div class="progress-bar-fill" id="progressBar">0%</div>
                         </div>
-                        <p class="text-center mt-2 mb-0" id="progressText">初始化中...</p>
+                        <p class="text-center mt-2 mb-0" id="progressText">Initializing...</p>
                     </div>
 """
 
         theme_toggle = ""
         if features["dark_mode"]:
-            theme_toggle = '<button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> <span id="theme-text">深色</span></button>'
+            theme_toggle = '<button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> <span id="theme-text">Dark</span></button>'
 
         shortcuts_toggle = ""
         if features["keyboard"]:
-            shortcuts_toggle = '<button class="theme-toggle" onclick="toggleShortcutsHelp()"><i class="fas fa-keyboard"></i> 快捷键</button>'
+            shortcuts_toggle = '<button class="theme-toggle" onclick="toggleShortcutsHelp()"><i class="fas fa-keyboard"></i> Shortcuts</button>'
 
         gallery_section = ""
         if features["gallery"]:
             gallery_section = """
                 <div class="gallery">
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h3 class="mb-0"><i class="fas fa-images me-2"></i>画廊</h3>
+                        <h3 class="mb-0"><i class="fas fa-images me-2"></i>Gallery</h3>
                         <div>
-                            <button onclick="clearGallery()" class="btn-sm btn-outline-danger" title="清空画廊">
+                            <button onclick="clearGallery()" class="btn-sm btn-outline-danger" title="Clear gallery">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
                     </div>
-                        <div class="gallery-grid" id="galleryGrid">
-                        <div class="text-center text-muted">尚无图片，点击生成！</div>
+                    <div class="gallery-grid" id="galleryGrid">
+                        <div class="text-center text-muted">No images yet. Click Generate!</div>
                     </div>
                 </div>
 """
@@ -875,22 +875,22 @@ class SmartWorkflowGenerator:
         shortcuts_help = ""
         if features["keyboard"]:
             shortcuts_help = """
-        <div class="shortcuts-help" id="shortcutsHelp">
-            <h4>键盘快捷键</h4>
-            <p><kbd>Ctrl</kbd> + <kbd>Enter</kbd> - 生成</p>
-            <p><kbd>Ctrl</kbd> + <kbd>R</kbd> - 重置</p>
-            <p><kbd>Ctrl</kbd> + <kbd>S</kbd> - 保存预设</p>
-            <p><kbd>?</kbd> - 切换此帮助</p>
-        </div>
-    """
+    <div class="shortcuts-help" id="shortcutsHelp">
+        <h4>Keyboard Shortcuts</h4>
+        <p><kbd>Ctrl</kbd> + <kbd>Enter</kbd> - Generate</p>
+        <p><kbd>Ctrl</kbd> + <kbd>R</kbd> - Reset</p>
+        <p><kbd>Ctrl</kbd> + <kbd>S</kbd> - Save Preset</p>
+        <p><kbd>?</kbd> - Toggle this help</p>
+    </div>
+"""
 
         # Generate complete HTML
         html = f'''<!DOCTYPE html>
-    <html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="{app_name} - 专业的 ComfyUI 界面生成器">
+    <meta name="description" content="{app_name} - Professional ComfyUI Interface">
     <meta name="generator" content="ComfyUI HTML Generator v{self.VERSION}">
     <title>{app_name}</title>
     
@@ -1713,18 +1713,18 @@ class SmartWorkflowGenerator:
             <div class="sidebar">
                 <!-- Control Panel -->
                 <div class="control-panel">
-                    <h3 class="mb-3"><i class="fas fa-sliders-h me-2"></i>控制面板</h3>
+                    <h3 class="mb-3"><i class="fas fa-sliders-h me-2"></i>Controls</h3>
                     
                     {preset_section}
                     
                     {batch_section}
                     
                     <button class="btn-primary" onclick="generate()" id="generateBtn">
-                        <i class="fas fa-play me-2"></i>生成
+                        <i class="fas fa-play me-2"></i>Generate
                     </button>
                     
                     <button class="btn-secondary" onclick="resetParameters()">
-                        <i class="fas fa-undo me-2"></i>重置全部
+                        <i class="fas fa-undo me-2"></i>Reset All
                     </button>
                     
                     {progress_section}
@@ -1883,22 +1883,22 @@ class SmartWorkflowGenerator:
                     const mx = Number(data.max);
                     if (isFinite(v) && isFinite(mx) && mx > 0) {{
                         const pct = (v / mx) * 100;
-                        updateProgressUI(pct, `生成中... ${{Math.round(pct)}}%`);
+                        updateProgressUI(pct, `Generating... ${{Math.round(pct)}}%`);
                     }}
                 }} else if (msg.type === 'executing') {{
                     // When node is null, execution finished for prompt
                     if (data.node === null && currentPromptId && (pid === currentPromptId || !pid)) {{
-                        updateProgressUI(100, '正在完成...');
+                        updateProgressUI(100, 'Finalizing...');
                     }}
                 }} else if (msg.type === 'execution_start') {{
-                    updateProgressUI(1, '开始...');
+                    updateProgressUI(1, 'Starting...');
                 }} else if (msg.type === 'execution_cached') {{
                     // Treat as progress bump
-                    if (currentPromptId) updateProgressUI(5, '使用缓存...');
+                    if (currentPromptId) updateProgressUI(5, 'Using cache...');
                 }} else if (msg.type === 'execution_success') {{
-                    updateProgressUI(100, '完成');
+                    updateProgressUI(100, 'Done');
                 }} else if (msg.type === 'execution_error') {{
-                    updateProgressUI(0, '错误');
+                    updateProgressUI(0, 'Error');
                 }}
             }};
         }}
@@ -2097,14 +2097,14 @@ try {{
             html.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             const themeText = document.getElementById('theme-text');
-            if (themeText) themeText.textContent = newTheme === 'dark' ? '深色' : '浅色';
+            if (themeText) themeText.textContent = newTheme === 'dark' ? 'Light' : 'Dark';
         }}
         
         function loadTheme() {{
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
             const themeText = document.getElementById('theme-text');
-            if (themeText) themeText.textContent = savedTheme === 'dark' ? '深色' : '浅色';
+            if (themeText) themeText.textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
         }}
         
         // Category collapse
@@ -2176,8 +2176,8 @@ try {{
                 }}
                 previewContainer.style.display = 'block';
 
-                const typeLabel = uploadType === 'audio' ? '音频' : '图片';
-                showStatus(`正在将 "${{file.name}}" 上传到 ComfyUI...`, 'success');
+                const typeLabel = uploadType === 'audio' ? 'Audio' : 'Image';
+                showStatus(`Uploading "${{file.name}}" to ComfyUI...`, 'success');
 
                 try {{
                     // Upload file to ComfyUI
@@ -2197,7 +2197,7 @@ try {{
                     }}
 
                     const uploadResult = await uploadResponse.json();
-                    console.log(`✅ ${{typeLabel}} 上传成功:`, uploadResult);
+                    console.log(`✅ ${{typeLabel}} uploaded successfully:`, uploadResult);
 
                     // Store the uploaded filename (ComfyUI may rename it)
                     const uploadedFilename = uploadResult.name || file.name;
@@ -2220,12 +2220,12 @@ try {{
                         select.value = uploadedFilename;
                     }}
 
-                    showStatus(`${{typeLabel}} "${{uploadedFilename}}" 上传成功！`, 'success');
+                    showStatus(`${{typeLabel}} "${{uploadedFilename}}" uploaded successfully!`, 'success');
                     if (CONFIG.features.autosave) autosaveParameters();
 
                 }} catch (error) {{
-                    console.error(`❌ ${{typeLabel}} 上传失败:`, error);
-                    showStatus(`上传失败: ${{error.message}}`, 'error');
+                    console.error(`❌ ${{typeLabel}} upload failed:`, error);
+                    showStatus(`Upload failed: ${{error.message}}`, 'error');
                     // Still keep the preview but mark as not uploaded
                     hiddenInput.value = file.name;
                     hiddenInput.dataset.fileData = objectUrl;
@@ -2248,8 +2248,8 @@ try {{
                 hiddenInput.value = '';
                 delete hiddenInput.dataset.fileData;
 
-                const typeLabel = uploadType === 'audio' ? '音频' : '图片';
-                showStatus(`${{typeLabel}} "${{value}}" 已从历史中选择`, 'success');
+                const typeLabel = uploadType === 'audio' ? 'Audio' : 'Image';
+                showStatus(`${{typeLabel}} "${{value}}" selected from history`, 'success');
             }}
 
             function clearUpload(paramId, uploadType = 'image') {{
@@ -2278,8 +2278,8 @@ try {{
                     select.value = '';
                 }}
 
-                const typeLabel = uploadType === 'audio' ? '音频' : '图片';
-                showStatus(`${{typeLabel}} 上传已清除`, 'info');
+                const typeLabel = uploadType === 'audio' ? 'Audio' : 'Image';
+                showStatus(`${{typeLabel}} upload cleared`, 'info');
                 if (CONFIG.features.autosave) autosaveParameters();
             }}
         
@@ -2355,7 +2355,8 @@ try {{
         
         // Reset parameters
         function resetParameters() {{
-            if (!confirm('是否将所有参数重置为默认值？')) return;
+            if (!confirm('Reset all parameters to default values?')) return;
+            
             paramMap.forEach(param => {{
                 if (param.has_upload) {{
                     // Reset upload fields (image or audio)
@@ -2394,12 +2395,12 @@ try {{
             }});
             
             if (CONFIG.features.autosave) autosaveParameters();
-            showStatus('参数已重置为默认值', 'success');
+            showStatus('Parameters reset to defaults', 'success');
         }}
         
         // Preset system
         function savePreset() {{
-            const name = prompt('输入预设名称：');
+            const name = prompt('Enter preset name:');
             if (!name) return;
             
             const params = {{}};
@@ -2425,7 +2426,7 @@ try {{
             localStorage.setItem('presets', JSON.stringify(presets));
             
             loadPresetsList();
-            showStatus(`预设 "${{name}}" 已保存！`, 'success');
+            showStatus(`Preset "${{name}}" saved!`, 'success');
         }}
         
         function loadPreset() {{
@@ -2461,7 +2462,7 @@ try {{
                         }}
                     }}
                 }});
-                showStatus(`预设 "${{name}}" 已加载！`, 'success');
+                showStatus(`Preset "${{name}}" loaded!`, 'success');
             }}
         }}
         
@@ -2470,14 +2471,14 @@ try {{
             const name = select.value;
             if (!name) return;
             
-            if (!confirm(`删除预设 "${{name}}"？`)) return;
+            if (!confirm(`Delete preset "${{name}}"?`)) return;
             
             const presets = JSON.parse(localStorage.getItem('presets') || '{{}}');
             delete presets[name];
             localStorage.setItem('presets', JSON.stringify(presets));
             
             loadPresetsList();
-            showStatus(`预设 "${{name}}" 已删除`, 'success');
+            showStatus(`Preset "${{name}}" deleted`, 'success');
         }}
         
         function loadPresetsList() {{
@@ -2485,7 +2486,7 @@ try {{
             if (!select) return;
             
             const presets = JSON.parse(localStorage.getItem('presets') || '{{}}');
-            select.innerHTML = '<option value="">选择预设...</option>';
+            select.innerHTML = '<option value="">Select preset...</option>';
             
             Object.keys(presets).forEach(name => {{
                 const option = document.createElement('option');
@@ -2526,7 +2527,7 @@ try {{
             if (progressContainer) progressContainer.classList.add('active');
             
             
-            if (CONFIG.features.progress) {{ connectWebSocket(); updateProgressUI(0, '初始化中...'); }}
+            if (CONFIG.features.progress) {{ connectWebSocket(); updateProgressUI(0, 'Initializing...'); }}
             try {{
                 // Build workflow
                 const workflow = JSON.parse(JSON.stringify(workflowTemplate));
@@ -2599,7 +2600,7 @@ try {{
                 }});
                 
                 if (notUploadedUploads.length > 0) {{
-                    showStatus(`错误：以下文件尚未上传：${{notUploadedUploads.join(', ')}}。请等待上传完成或重新选择。`, 'error');
+                    showStatus(`Error: Files not uploaded yet: ${{notUploadedUploads.join(', ')}}. Please wait for upload to complete or re-select.`, 'error');
                     btn.disabled = false;
                     if (spinner) spinner.classList.remove('active');
                     if (progressContainer) progressContainer.classList.remove('active');
@@ -2607,7 +2608,7 @@ try {{
                 }}
                 
                 if (missingUploads.length > 0) {{
-                    showStatus(`错误：请为以下项选择或上传文件：${{missingUploads.join(', ')}}`, 'error');
+                    showStatus(`Error: Please select or upload a file for: ${{missingUploads.join(', ')}}`, 'error');
                     btn.disabled = false;
                     if (spinner) spinner.classList.remove('active');
                     if (progressContainer) progressContainer.classList.remove('active');
@@ -2626,7 +2627,7 @@ try {{
                     }}
                 }});
                 
-                console.log('📤 正在将工作流发送到 ComfyUI...');
+                console.log('📤 Sending workflow to ComfyUI...');
                 
                 // Submit to ComfyUI
                 const response = await fetch(`${{CONFIG.serverUrl}}/prompt`, {{
@@ -2642,8 +2643,8 @@ try {{
                 const result = await response.json();
                 currentPromptId = result.prompt_id;
                 
-                console.log('✅ 工作流提交成功。Prompt ID:', currentPromptId);
-                showStatus('生成已开始！正在等待结果...', 'success');
+                console.log('✅ Workflow submitted. Prompt ID:', currentPromptId);
+                showStatus('Generation started! Waiting for results...', 'success');
                 
                 // Start polling
                 if (CONFIG.features.progress) {{
@@ -2656,8 +2657,8 @@ try {{
                 }}
                 
             }} catch (error) {{
-                console.error('❌ 生成失败:', error);
-                showStatus(`错误: ${{error.message}}`, 'error');
+                console.error('❌ Generation failed:', error);
+                showStatus(`Error: ${{error.message}}`, 'error');
                 btn.disabled = false;
                 if (spinner) spinner.classList.remove('active');
                 if (progressContainer) progressContainer.classList.remove('active');
@@ -2666,7 +2667,7 @@ try {{
         
         // Batch generation
         async function generateBatch(count) {{
-            showStatus(`开始批量生成（${{count}} 次）...`, 'success');
+            showStatus(`Starting batch generation (${{count}} images)...`, 'success');
             
             const randomizeSeed = document.getElementById('batchRandomSeed')?.checked || false;
             let seedElement = null;
@@ -2709,7 +2710,7 @@ try {{
                 }}
             }}
             
-            showStatus(`批量完成！已生成 ${{count}} 张图片。`, 'success');
+            showStatus(`Batch complete! Generated ${{count}} images.`, 'success');
         }}
         
         // Progress polling
@@ -2726,17 +2727,17 @@ try {{
                     
                     if (promptData) {{
                         if (promptData.status && promptData.status.status_str === 'success') {{
-                            console.log('✅ 生成完成！');
+                            console.log('✅ Generation complete!');
                             stopPolling();
                             handleGenerationComplete(promptData);
                         }} else if (promptData.status && promptData.status.status_str === 'error') {{
-                            console.error('❌ 生成失败');
+                            console.error('❌ Generation failed');
                             stopPolling();
-                            showStatus('生成失败。请检查 ComfyUI 控制台。', 'error');
+                            showStatus('Generation failed. Check ComfyUI console.', 'error');
                         }} else {{
                             // In progress - if WebSocket isn't updating, keep UI alive
                             if (Date.now() - lastProgressTs > 1500) {{
-                                updateProgressUI(5, '生成中...');
+                                updateProgressUI(5, 'Generating...');
                             }}
                         }}
                     }}
@@ -2942,11 +2943,11 @@ try {{
         }}
         
         function clearGallery() {{
-            if (!confirm('清空所有画廊项目？')) return;
+            if (!confirm('Clear all gallery items?')) return;
             
             const galleryGrid = document.getElementById('galleryGrid');
             if (galleryGrid) {{
-                galleryGrid.innerHTML = '<div class="text-center text-muted">尚无图片，点击生成！</div>';
+                galleryGrid.innerHTML = '<div class="text-center text-muted">No images yet. Click Generate!</div>';
             }}
             galleryItems = [];
         }}
@@ -3157,34 +3158,34 @@ def create_interface():
     generator = SmartWorkflowGenerator()
 
     with gr.Blocks(
-        title="ComfyUI HTML 生成器 v2.0", theme=gr.themes.Soft()
+        title="ComfyUI HTML Generator v2.0", theme=gr.themes.Soft()
     ) as interface:
         gr.Markdown(f"""
-        # 🚀 ComfyUI 工作流 转 HTML 生成器 v{generator.VERSION}
-        ### 为您的 ComfyUI 工作流创建专业的独立 HTML 界面
+        # 🚀 ComfyUI Workflow to HTML Generator v{generator.VERSION}
+        ### Create professional, standalone HTML interfaces for your ComfyUI workflows
         
-        **功能：** 现代界面、深色模式、预设、画廊、进度追踪等！
+        **Features:** Modern UI, Dark Mode, Presets, Gallery, Progress Tracking, and more!
         """)
 
         with gr.Row():
             with gr.Column(scale=2):
                 workflow_file = gr.File(
-                    label="📁 上传 ComfyUI 工作流 JSON", file_types=[".json"]
+                    label="📁 Upload ComfyUI Workflow JSON", file_types=[".json"]
                 )
                 server_url = gr.Textbox(
-                    label="🌐 ComfyUI 服务端 URL",
+                    label="🌐 ComfyUI Server URL",
                     value="http://127.0.0.1:8188",
                     placeholder="http://127.0.0.1:8188",
                 )
                 load_btn = gr.Button(
-                    "🔍 加载并分析工作流", variant="primary", size="lg"
+                    "🔍 Load & Analyze Workflow", variant="primary", size="lg"
                 )
 
             with gr.Column(scale=1):
-                info_box = gr.Textbox(label="ℹ️ 状态", lines=5, interactive=False)
+                info_box = gr.Textbox(label="ℹ️ Status", lines=5, interactive=False)
 
         param_selector = gr.CheckboxGroup(
-            label="✅ 选择要包含的参数",
+            label="✅ Select Parameters to Include",
             choices=[],
             value=[],
             interactive=True,
@@ -3192,48 +3193,48 @@ def create_interface():
 
         param_choices_state = gr.State([])
         with gr.Row():
-            select_all_btn = gr.Button("✅ 全选")
-            select_none_btn = gr.Button("⬜ 全不选")
+            select_all_btn = gr.Button("✅ Select All")
+            select_none_btn = gr.Button("⬜ Select None")
 
         with gr.Row():
             app_name = gr.Textbox(
-                label="📝 应用名称",
-                value="我的 ComfyUI 生成器",
-                placeholder="输入 HTML 应用名称",
+                label="📝 App Name",
+                value="My ComfyUI Generator",
+                placeholder="Enter a name for your HTML app",
             )
             output_path = gr.Textbox(
-                label="📂 输出目录（在 ComfyUI 中）",
+                label="📂 Output Directory (in ComfyUI)",
                 value="output",
                 placeholder="output",
             )
 
         feature_selector = gr.CheckboxGroup(
-            label="🎨 启用功能",
+            label="🎨 Enable Features",
             choices=[
-                "深色模式",
-                "预设系统",
-                "增强画廊",
-                "进度追踪",
-                "工具提示",
-                "键盘快捷键",
-                "自动保存参数",
-                "批量生成",
+                "Dark Mode",
+                "Preset System",
+                "Enhanced Gallery",
+                "Progress Tracking",
+                "Tooltips",
+                "Keyboard Shortcuts",
+                "Auto-save Parameters",
+                "Batch Generation",
             ],
             value=[
-                "深色模式",
-                "预设系统",
-                "增强画廊",
-                "进度追踪",
-                "工具提示",
-                "键盘快捷键",
-                "自动保存参数",
-                "批量生成",
+                "Dark Mode",
+                "Preset System",
+                "Enhanced Gallery",
+                "Progress Tracking",
+                "Tooltips",
+                "Keyboard Shortcuts",
+                "Auto-save Parameters",
+                "Batch Generation",
             ],
         )
 
-        generate_btn = gr.Button("🎨 生成 HTML", variant="primary", size="lg")
+        generate_btn = gr.Button("🎨 Generate HTML", variant="primary", size="lg")
 
-        result_text = gr.Textbox(label="✅ 结果", lines=10, interactive=False)
+        result_text = gr.Textbox(label="✅ Result", lines=10, interactive=False)
 
         # Event handlers
         load_btn.click(
@@ -3263,7 +3264,7 @@ def create_interface():
             except Exception as e:
                 import traceback
 
-                error_msg = f"❌ 错误: {str(e)}\n{traceback.format_exc()}"
+                error_msg = f"❌ Error: {str(e)}\n{traceback.format_exc()}"
                 return error_msg
 
         generate_btn.click(
@@ -3280,22 +3281,22 @@ def create_interface():
 
         gr.Markdown("""
         ---
-        ### 📚 快速指南：
-        1. **上传** 您的 ComfyUI 工作流 JSON 文件
-        2. **加载** 以分析参数（请确保 ComfyUI 正在运行！）
-        3. **选择** 要包含的参数
-        4. **勾选** 您希望启用的功能
-        5. **生成** 您的专业 HTML 界面！
+        ### 📚 Quick Guide:
+        1. **Upload** your ComfyUI workflow JSON file
+        2. **Load** to analyze parameters (make sure ComfyUI is running!)
+        3. **Select** which parameters to include
+        4. **Choose** features you want
+        5. **Generate** your professional HTML interface!
         
-        ### ⌨️ 高阶技巧：
-        - 生成的 HTML 完全独立可用
-        - 使用 Bootstrap 5 + 现代 CSS
-        - 深色模式会自动保存偏好
-        - 预设保存在浏览器 localStorage
-        - 画廊显示最近 50 次生成
-        - 键盘快捷键：Ctrl+Enter（生成）、Ctrl+R（重置）、Ctrl+S（保存预设）
+        ### ⌨️ Pro Tips:
+        - Generated HTML works completely standalone
+        - Uses Bootstrap 5 + modern CSS
+        - Dark mode auto-saves preference
+        - Presets stored in browser localStorage
+        - Gallery shows last 50 generations
+        - Keyboard shortcuts: Ctrl+Enter (generate), Ctrl+R (reset), Ctrl+S (save preset)
         
-        **为 ComfyUI 社区制作 ❤️**
+        **Made with ❤️ for the ComfyUI community**
         """)
 
     return interface

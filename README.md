@@ -1,191 +1,193 @@
-# 🚀 ComfyUI WebUI 生成器
 
-将任意 **ComfyUI 工作流（API JSON）** 转换为美观、独立的 **HTML Web 应用**——无需编写任何前端代码。
+# 🚀 ComfyUI WebUI Generator
 
-✅ 自动从工作流中检测参数  
-✅ 生成整洁的界面（滑块 / 下拉 / 上传）  
-✅ 可选功能：预设、画廊、批量模式、进度追踪、深色模式  
-✅ 输出 **单个独立 HTML 文件**，便于分享或部署
+Turn any **ComfyUI workflow (API JSON)** into a beautiful, standalone **HTML Web App** — with **zero frontend coding**.
 
----
-
-## ✨ 为什么需要这个工具
-
-ComfyUI 功能强大，但分享工作流时常常需要：
-
-- 一张复杂的节点图
-- 一堆“点这里/连这里”的说明
-- 截图与混乱的操作步骤
-
-本项目能把你的工作流变成一个真正可用的应用，任何人都能使用：创作者、客户、团队成员或非技术用户。
+✅ Auto-detects parameters from your workflow  
+✅ Generates a clean UI with sliders / dropdowns / uploads  
+✅ Optional Presets, Gallery, Batch Mode, Progress Tracking, Dark Mode  
+✅ Outputs **one single HTML file** you can share or deploy
 
 ---
 
-## 🎯 适用场景
+## ✨ Why this exists
 
-- 🎨 创作者：为工作流提供一个简单可用的界面（替代节点图）
-- 🎬 视频/图片/音频流水线：一键生成工具
-- 🏢 团队/工作室：无需构建定制前端即可做内部工具
-- 🤝 分享：把工作流交给不想学习 ComfyUI 的人使用
+ComfyUI is insanely powerful… but sharing a workflow often means sharing:
 
----
+- a complicated node graph  
+- a bunch of “click here / connect that” instructions  
+- screenshots and confusion
 
-## 🧠 无需编码
-
-你不需要：
-
-- 编写 JavaScript
-- 修改 ComfyUI 内部代码
-- 构建后端 API
-- 安装 NodeJS
-- 使用 Docker
-
-只要会导出工作流 JSON 并点击按钮，就能使用此工具。
+**This project turns your workflow into a real app** that anyone can use: creators, clients, teammates, non-technical friends.
 
 ---
 
-# 🛠 新手友好：逐步指南
+## 🎯 Who is it for?
+
+- 🎨 **Creators**: ship a simple UI for your workflow (instead of the node graph)
+- 🎬 **Video / Image / Audio pipelines**: give yourself a “one-click generator app”
+- 🏢 **Teams / studios**: internal tools without building a custom frontend
+- 🤝 **Sharing**: distribute workflows to people who don’t want to learn ComfyUI
 
 ---
 
-## ✅ 步骤 1 — 导出工作流（API JSON）
+## 🧠 No coding required
 
-在 ComfyUI 中：
+You do **NOT** need to:
 
-1. 打开你的工作流
-2. 进入 **Manager**
-3. 点击 **Save (API format)**
-4. 保存 JSON 文件（示例：`LTX_2_A2V_Dev_API.json`）
+- write JavaScript
+- modify ComfyUI internals
+- build an API
+- install NodeJS
+- use Docker
 
-📸 **示例截图：**
+If you can export a workflow JSON and click buttons, you can use this.
+
+---
+
+# 🛠 Step-by-step (Beginner Friendly)
+
+---
+
+## ✅ Step 1 — Export your workflow (API JSON)
+
+In ComfyUI:
+
+1. Open your workflow
+2. Go to **Manager**
+3. Click **Save (API format)**
+4. Save the JSON file (example: `LTX_2_A2V_Dev_API.json`)
+
+📸 **What it looks like:**
 
 ![Step 1 - Export workflow API JSON](step1_workflow_api.png)
 
 ---
 
-## ✅ 步骤 2 — 上传 JSON 并连接到 ComfyUI
+## ✅ Step 2 — Upload the JSON + connect to ComfyUI
 
-打开 **ComfyUI WebUI Generator**：
+Open **ComfyUI WebUI Generator**.
 
-1. 上传工作流 JSON
-2. 确认 ComfyUI 服务地址（默认：`http://127.0.0.1:8188`）
-3. 点击 **Load & Analyze Workflow**（加载并分析工作流）
+1. Upload the workflow JSON
+2. Confirm your ComfyUI URL (default: `http://127.0.0.1:8188`)
+3. Click **Load & Analyze Workflow**
 
-该应用会自动：
+The app will automatically:
 
-- 连接到 ComfyUI API
-- 获取可用节点类型
-- 提取所有可编辑参数
-- 按类别整理参数
+- connect to your ComfyUI API
+- fetch available node types
+- extract all editable parameters
+- organize them into categories
 
-📸 **示例截图：**
+📸 **What it looks like:**
 
 ![Step 2 - Load & Analyze Workflow](step2_load_and_analyze_workflow.png)
 
 ---
 
-## ✅ 步骤 3 — 选择用户可控制的项
+## ✅ Step 3 — Choose what the user should control
 
-你会看到按类别分组的检测到参数列表。
+Now you get a list of detected parameters (grouped by category).
 
-✔ 勾选你希望在 UI 中暴露的参数  
-❌ 不勾选的将保持隐藏
+✔ Check what you want to expose in the UI  
+❌ Leave unchecked what you want hidden
 
-这是将复杂图谱变成简洁应用的关键步骤。
+This is the key step that turns a complex graph into a clean app.
 
-📸 **示例截图：**
+📸 **What it looks like:**
 
 ![Step 3 - Select parameters](step3_generate_workflow_to_html.png)
 
 ---
 
-## ✅ 步骤 4 — 生成 HTML 应用
+## ✅ Step 4 — Generate your HTML app
 
-在页面底部：
+At the bottom:
 
-1. 填写 **应用名称**
-2. 选择功能（深色模式、预设、画廊等）
-3. 点击 **Generate HTML**
+1. Pick an **App Name**
+2. Choose features (Dark mode, presets, gallery, etc.)
+3. Click **Generate HTML**
 
-你将获得一个 **单个 HTML 文件**（示例：`My_ComfyUI_Generator.html`）。
+You will get **one single HTML file** (example: `My_ComfyUI_Generator.html`).
 
-📸 **示例截图：**
+📸 **What it looks like:**
 
 ![Step 4 - Generate HTML result](step3_generate_workflow_to_html.png)
 
 ---
 
-## ✅ 步骤 5 — 如同真实应用那样运行
+## ✅ Step 5 — Run it like a real app
 
-在浏览器中打开生成的 HTML 文件。
+Open the generated HTML in your browser.
 
-你会得到一个干净的界面，具有：
+You get a clean UI with:
 
-- 分类参数控件
-- 预设系统
-- 批量生成支持
-- 画廊输出查看器
-- 进度追踪
-- 一个可触发 ComfyUI 的“生成”按钮
+- categorized controls
+- preset system
+- batch generation
+- gallery output viewer
+- progress tracking
+- a “Generate” button that triggers ComfyUI
 
-示例 UI（由某个工作流生成）：
+This is what your users see (example UI generated from a workflow):
 
 ![Generated UI Example](step_4_serve_html.png)
 
 ---
 
-# 🔥 功能亮点
+# 🔥 Features
 
-- **自动参数提取**：从 ComfyUI 工作流 API JSON 中解析出可编辑项
-- **整洁的分类界面**：Loader / Prompt / Images / Video 等分组展示
-- **预设系统**：保存与加载配置
-- **增强画廊**：清晰查看输出
-- **批量模式**
-- **进度追踪**
-- **键盘快捷键**
-- **自动保存参数**
-- **深色/浅色模式**
-- 生成 **单个独立 HTML 文件**
-
----
-
-# ⚙ 运行要求
-
-- 运行中的 **ComfyUI** 实例（服务端）
-- 已导出的 **API JSON** 工作流
-- 能运行 Python 的环境以执行生成器脚本
+- **Automatic parameter extraction** from ComfyUI workflow API JSON
+- **Clean categorized UI** (Loaders / Prompts / Images / Video / etc.)
+- **Presets system** (save + load configurations)
+- **Enhanced gallery** (view outputs cleanly)
+- **Batch mode**
+- **Progress tracking**
+- **Keyboard shortcuts**
+- **Auto-save parameters**
+- **Dark mode / Light mode**
+- Generates **a single standalone HTML file**
 
 ---
 
-# 🧩 生成的内容说明
+# ⚙ Requirements
 
-你并不是生成一个“模板”。你生成的是一个真实的 Web 界面：
-
-- 通过 ComfyUI API 与后台通信
-- 发送提示、图片、音频与参数设置
-- 跟踪生成进度
-- 展示输出结果
-
-**把工作流打包成可交付的应用。**
+- A working **ComfyUI** instance (running server)
+- A workflow exported as **API JSON**
+- Python environment to run the generator
 
 ---
 
-# 💡 使用建议
+# 🧩 What you actually generate
 
-- 仅保留你希望用户接触的控件（隐藏其余）
-- 使用预设来管理不同风格或模式
-- 适合将“一个工作流 = 一个工具”打包分享
+You don’t generate “a template”.  
+You generate a real web interface that:
 
----
+- talks to ComfyUI via its API
+- sends prompts / images / audio / settings
+- tracks progress
+- displays outputs
 
-# ⭐ 支持与贡献
-
-如果你喜欢这个项目：
-
-- ⭐ 给仓库点星
-- 🐛 提交 issue（Bug / 功能请求）
-- 🤝 欢迎提交 PR
+**A workflow becomes a product-like app.**
 
 ---
 
-以 ❤️ 致敬社区，致力于让 ComfyUI 工作流更易分享与使用。
+# 💡 Tips
+
+- Keep only the controls you want users to touch (hide the rest)
+- Use presets for different styles or “modes” of the workflow
+- Great for packaging “one workflow = one tool”
+
+---
+
+# ⭐ Support
+
+If you like this project:
+
+- ⭐ Star the repo
+- 🐛 Open issues (bugs / feature requests)
+- 🤝 PRs are welcome
+
+---
+
+Made with ❤️ to make ComfyUI workflows **shareable and user-friendly**.
